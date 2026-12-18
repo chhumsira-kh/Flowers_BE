@@ -20,10 +20,25 @@ export function requireSeller(req, res, next) {
   next()
 }
 
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({ success: false, message: 'Admin access only' })
+  }
+  next()
+}
+
 export function requireAdminKey(req, res, next) {
   const key = req.headers['x-admin-key']
   if (!process.env.ADMIN_API_KEY || key !== process.env.ADMIN_API_KEY) {
     return res.status(403).json({ success: false, message: 'Invalid admin API key' })
   }
   next()
+}
+
+export function requireAdminOrKey(req, res, next) {
+  const key = req.headers['x-admin-key']
+  if (key !== undefined) {
+    return requireAdminKey(req, res, next)
+  }
+  return requireAuth(req, res, () => requireAdmin(req, res, next))
 }
