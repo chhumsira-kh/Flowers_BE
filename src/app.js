@@ -9,6 +9,7 @@ import chatRoutes from './routes/chat.routes.js'
 import orderRoutes from './routes/order.routes.js'
 import telegramRoutes from './routes/telegram.routes.js'
 import uploadRoutes from './routes/upload.routes.js'
+import bannerRoutes from './routes/banner.routes.js'
 
 // Initialize Express
 const app = express()
@@ -64,6 +65,7 @@ app.use('/api/chat', chatRoutes)
 app.use('/api/orders', orderRoutes)
 app.use('/api/telegram', telegramRoutes)
 app.use('/api/upload', uploadRoutes)
+app.use('/api/banner', bannerRoutes)
 
 // 404 handler
 app.use((req, res) => {

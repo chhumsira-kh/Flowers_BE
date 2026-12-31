@@ -13,7 +13,11 @@ function buildCategoryPayload(body = {}, uploadedImageUrl) {
 }
 
 export async function listCategories(_req, res, next) {
-  try { res.json({ success: true, data: await Category.findAll({ order: [['name', 'ASC']] }) }) } catch (e) { next(e) }
+  try { 
+    res.json({ 
+      success: true, 
+      data: await Category.findAll({ order: [['name', 'ASC']] }) }) 
+    } catch (e) { next(e) }
 }
 export async function createCategory(req, res, next) {
   try {

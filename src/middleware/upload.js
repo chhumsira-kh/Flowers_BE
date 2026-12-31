@@ -26,6 +26,7 @@ const upload = multer({
 const multiFieldUpload = upload.fields([
   { name: 'image', maxCount: 1 },
   { name: 'file', maxCount: 1 },
+  { name: 'banner_image', maxCount: 1 },
 ])
 
 export function uploadSingleImage(req, res, next) {
@@ -37,7 +38,7 @@ export function uploadSingleImage(req, res, next) {
       return next(err)
     }
     if (!req.file && req.files) {
-      req.file = req.files.image?.[0] || req.files.file?.[0] || null
+      req.file = req.files.image?.[0] || req.files.file?.[0] || req.files.banner_image?.[0] || null
     }
     next()
   })
